@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TYRION STORE - Payment</title>
+    <!-- 引入 Tailwind CSS 和 Inter 字体 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* 确保所有元素使用 Inter 字体 */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            color: #1e293b; /* slate-800 */
+        }
+        /* 信用卡图标的样式 */
+        .credit-card-icon {
+            font-size: 24px;
+            color: #94a3b8; /* slate-400 */
+        }
+        .credit-card-icon:hover {
+            color: #0d9488; /* teal-600 */
+        }
+        /* 确保输入框在聚焦时有清晰的轮廓 */
+        input:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            --tw-ring-opacity: 1;
+            box-shadow: 0 0 0 4px rgba(20, 184, 166, var(--tw-ring-opacity)); /* ring-teal-500 */
+        }
+    </style>
+</head>
+<!-- 使用与主页一致的背景颜色 -->
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- 导航栏 (Header) - Teal 主题 -->
+    <header class="bg-white shadow-lg sticky top-0 z-10">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- 品牌名称使用 Teal 色 -->
+            <a href="index.html" class="text-2xl font-extrabold text-teal-600 tracking-wider">TYRION STORE</a>
+            
+            <div class="hidden md:flex space-x-6">
+                <!-- 导航链接 -->
+                <a href="index.html" class="text-slate-700 hover:text-teal-600 font-medium transition duration-200">Home</a> 
+                <a href="about.html" class="text-slate-700 hover:text-teal-600 font-medium transition duration-200">About</a>
+                <a href="contact.html" class="text-slate-700 hover:text-teal-600 font-medium transition duration-200">Contact</a>
+                <!-- 结账链接 -->
+                <a href="checkout.html" class="text-slate-700 hover:text-teal-600 font-medium transition duration-200">Checkout</a>
+            </div>
+            
+            <a href="checkout.html" class="flex items-center space-x-2 text-slate-700 hover:text-teal-600">
+                <i class="fas fa-shopping-cart text-xl"></i>
+                <!-- 购物车徽章使用 Teal 色 -->
+                <span id="cart-count" class="bg-teal-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+            </a>
+
+            <button id="mobile-menu-button" class="md:hidden text-slate-700 hover:text-teal-600 focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-inner border-t border-slate-100">
+            <a href="index.html" class="block px-4 py-3 text-slate-700 hover:bg-teal-50 hover:text-teal-600">Home</a>
+            <a href="about.html" class="block px-4 py-3 text-slate-700 hover:bg-teal-50 hover:text-teal-600">About</a>
+            <a href="contact.html" class="block px-4 py-3 text-slate-700 hover:bg-teal-50 hover:text-teal-600">Contact</a>
+            <a href="checkout.html" class="block px-4 py-3 text-teal-600 font-bold bg-teal-50">Checkout</a>
+        </div>
+    </header>
+
+    <!-- 主体内容：支付区 -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-800 text-center mb-10 tracking-tight">
+            Secure Payment
+        </h1>
+        
+        <div class="max-w-3xl mx-auto space-y-8">
+            <!-- 结账进度条 (Checkout Progress Bar) -->
+            <div class="flex justify-between items-center text-center text-sm sm:text-base">
+                <div class="flex flex-col items-center">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <span class="mt-2 text-slate-700">Cart</span>
+                </div>
+                <div class="flex-1 h-0.5 bg-teal-600 mx-1 sm:mx-3"></div>
+                <div class="flex flex-col items-center">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <span class="mt-2 text-slate-700">Delivery</span>
+                </div>
+                <div class="flex-1 h-0.5 bg-teal-600 mx-1 sm:mx-3"></div>
+                <div class="flex flex-col items-center">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold shadow-lg">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <span class="mt-2 font-semibold text-teal-600">Payment</span>
+                </div>
+            </div>
+
+            <!-- 支付信息卡片 (Payment Form Card) -->
+            <div class="bg-white p-8 rounded-xl shadow-xl border border-slate-200">
+                <h2 class="text-2xl font-bold text-slate-800 mb-6 border-b pb-3">2. Payment Method</h2>
+                
+                <form id="payment-form" class="space-y-6">
+                    <!-- 支持的支付方式图标 -->
+                    <div class="flex space-x-4 mb-4">
+                        <i class="fab fa-cc-visa credit-card-icon hover:text-teal-600 transition"></i>
+                        <i class="fab fa-cc-mastercard credit-card-icon hover:text-teal-600 transition"></i>
+                        <i class="fab fa-cc-amex credit-card-icon hover:text-teal-600 transition"></i>
+                        <i class="fab fa-cc-paypal credit-card-icon hover:text-teal-600 transition"></i>
+                    </div>
+
+                    <!-- 卡号 -->
+                    <div>
+                        <label for="card_number" class="block text-sm font-medium text-slate-700">Card Number (16 digits)</label>
+                        <input type="text" id="card_number" required pattern="[0-9]{16}" inputmode="numeric" maxlength="16"
+                            class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" 
+                            placeholder="1234 5678 9012 3456">
+                    </div>
+                    
+                    <!-- 卡片持有人姓名 -->
+                    <div>
+                        <label for="card_name" class="block text-sm font-medium text-slate-700">Name on Card</label>
+                        <input type="text" id="card_name" required 
+                            class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" 
+                            placeholder="John Doe">
+                    </div>
+
+                    <!-- 有效期和 CVC -->
+                    <div class="grid grid-cols-3 gap-6">
+                        <div>
+                            <label for="expiry_month" class="block text-sm font-medium text-slate-700">Expiry Month (MM)</label>
+                            <input type="text" id="expiry_month" required pattern="[0-9]{2}" inputmode="numeric" maxlength="2"
+                                class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" 
+                                placeholder="MM">
+                        </div>
+                        <div>
+                            <label for="expiry_year" class="block text-sm font-medium text-slate-700">Expiry Year (YY)</label>
+                            <input type="text" id="expiry_year" required pattern="[0-9]{2}" inputmode="numeric" maxlength="2"
+                                class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" 
+                                placeholder="YY">
+                        </div>
+                        <div>
+                            <label for="cvc" class="block text-sm font-medium text-slate-700">CVC (3-4 digits)</label>
+                            <input type="text" id="cvc" required pattern="[0-9]{3,4}" inputmode="numeric" maxlength="4"
+                                class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" 
+                                placeholder="123">
+                        </div>
+                    </div>
+                    
+                    <!-- 动作按钮 -->
+                    <div class="flex justify-between flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 pt-4">
+                        <a href="checkout.html" 
+                            class="w-full sm:w-1/2 block text-center py-3 px-4 border border-teal-600 rounded-lg 
+                                    shadow-md text-lg font-medium text-teal-600 bg-white hover:bg-teal-50 transition duration-200">
+                            &larr; Return to Shipping
+                        </a>
+                        <!-- 这里的按钮链接到下一个假想的 order_confirmation.html 页面 -->
+                        <a href="#" id="place-order-button"
+                            class="w-full sm:w-1/2 block text-center py-3 px-4 border border-transparent rounded-lg 
+                                    shadow-lg text-lg font-medium text-white bg-teal-600 hover:bg-teal-700 
+                                    focus:outline-none focus:ring-4 focus:ring-teal-500 focus:ring-opacity-50 transition duration-200">
+                            Place Order (Total: $XXX.XX)
+                        </a>
+                    </div>
+                    
+                    <!-- 安全提示 -->
+                    <p class="text-center text-sm text-slate-500 pt-4 flex items-center justify-center">
+                        <i class="fas fa-lock text-teal-600 mr-2"></i> Your information is secure and encrypted.
+                    </p>
+                </form>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- 页脚 (Footer) - 保持一致 -->
+    <footer class="bg-slate-800 text-slate-300 mt-12 py-8 shadow-inner">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- 页脚文本翻译成英文 -->
+            <p>&copy; 2025 TYRION STORE. Passionate about Badminton.</p>
+            <p class="text-xs mt-1">Designed with Teal and Slate color scheme.</p>
+        </div>
+    </footer>
+    
+    <script>
+        /**
+         * TYRION STORE 购物车和产品逻辑 (Merged from script.js)
+         * - 包含了所有核心功能：产品数据、购物车状态管理、数量更新、支付逻辑等。
+         */
+
+        // --- 1. 模拟产品数据 (已更新图片链接) ---
+        const products = [
+            { 
+                id: '1', 
+                name: "YONEX Astrox 99 Pro", 
+                price: 199.99, 
+                description: "Professional offensive racket, powerful smash. Engineered for devastating power, the Astrox 99 Pro delivers explosive smashes and quick recovery.",
+                // 使用实际上传的文件名
+                imageUrl: "image_710844.jpg", 
+                rating: 5
+            },
+            { 
+                id: '2', 
+                name: "VICTOR Thruster K BXR", 
+                price: 159.50, 
+                description: "Balance of speed and power, suitable for doubles. Its responsive frame provides excellent defense and fast offensive play in tight spots.",
+                // 使用实际上传的文件名
+                imageUrl: "image_70f57c.png", 
+                rating: 4
+            },
+            { 
+                id: '3', 
+                name: "LINING Tectonic 7C", 
+                price: 185.00, 
+                description: "High elasticity mid-shaft for precise control. A versatile choice that excels in net play and accurate drop shots.",
+                // 使用实际上传的文件名
+                imageUrl: "image_7261fe.png", 
+                rating: 5
+            },
+            { 
+                id: '4', 
+                name: "FELET Ti-99 Power", 
+                price: 99.00, 
+                description: "A cost-effective choice, suitable for beginners. Offers great forgiveness and easy handling for those starting out.",
+                // 使用实际上传的文件名
+                imageUrl: "image_724efa.png", 
+                rating: 4
+            },
+            { 
+                id: '5', 
+                name: "RSL Shuttlecock (12 balls)", 
+                price: 15.00, 
+                description: "Durable goose feather ball, speed 77. Consistent flight trajectory perfect for competitive play.",
+                // 使用实际上传的文件名
+                imageUrl: "image_66141d.jpg", 
+                rating: 4
+            },
+            { 
+                id: '6', 
+                name: "Li-Ning Super Grip", 
+                price: 5.50, 
+                description: "Comfortable and non-slip, available in a variety of colors. Absorbs sweat quickly for a firm, reliable hold.",
+                // 使用实际上传的文件名
+                imageUrl: "image_65ab56.png", 
+                rating: 3
+            },
+            { 
+                id: '7', 
+                name: "Badminton Bag", 
+                price: 80.50, 
+                description: "This badminton bag can hold a lot of things and has compartments. Features thermal lining and separate shoe pockets.",
+                // 使用实际上传的文件名
+                imageUrl: "image_70fcc1.png", 
+                rating: 4
+            },
+            { 
+                id: '8', 
+                name: "Badminton Sock", 
+                price: 20.00, 
+                description: "Non-slip and sweat-absorbent badminton socks. Padded areas provide cushioning and reduce blistering.",
+                // 使用实际上传的文件名
+                imageUrl: "image_659b9e.png", 
+                rating: 5
+            }
+        ];
+
+        // --- 2. 购物车状态管理 ---
+        const CART_KEY = 'tyrionStoreCart';
+
+        // 获取购物车数据，如果不存在则返回空数组
+        const getCart = () => {
+            try {
+                const cartData = localStorage.getItem(CART_KEY);
+                return cartData ? JSON.parse(cartData) : [];
+            } catch (e) {
+                console.error("Failed to read cart data:", e);
+                return [];
+            }
+        };
+
+        // 保存购物车数据
+        const saveCart = (cart) => {
+            try {
+                localStorage.setItem(CART_KEY, JSON.stringify(cart));
+                updateCartCount(); // 每次保存后更新导航栏数量
+            } catch (e) {
+                console.error("Failed to save cart data:", e);
+            }
+        };
+        
+        // 新增：清空购物车
+        const clearCart = () => {
+            localStorage.removeItem(CART_KEY);
+            updateCartCount();
+        };
+
+        // 更新导航栏上的购物车数量
+        const updateCartCount = () => {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountElement = document.getElementById('cart-count');
+            if (cartCountElement) {
+                cartCountElement.textContent = totalItems;
+                // 隐藏/显示购物车数量徽章
+                cartCountElement.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+        };
+
+        // --- 3. 核心功能：渲染和操作 (仅保留公共/必需函数) ---
+
+        /**
+         * 弹出一个自定义的消息框 (代替 alert())
+         */
+        const alertMessage = (message, type = 'info') => {
+            const existingAlert = document.getElementById('custom-alert');
+            if (existingAlert) existingAlert.remove();
+
+            let color = 'bg-indigo-600'; 
+            let iconClass = 'fas fa-info-circle';
+
+            switch (type) {
+                case 'success':
+                    color = 'bg-green-600';
+                    iconClass = 'fas fa-check-circle';
+                    break;
+                case 'error':
+                    color = 'bg-red-600';
+                    iconClass = 'fas fa-times-circle';
+                    break;
+                case 'warning':
+                    color = 'bg-yellow-600';
+                    iconClass = 'fas fa-exclamation-triangle';
+                    break;
+            }
+
+            const alertBox = document.createElement('div');
+            alertBox.id = 'custom-alert';
+            // 使用 Tailwind 样式让它从右侧滑入
+            alertBox.className = `fixed top-4 right-4 z-50 transition-transform duration-300 ease-out transform translate-x-full`;
+
+            alertBox.innerHTML = `
+                <div id="alert-content" class="px-6 py-3 rounded-lg shadow-xl text-white font-semibold flex items-center space-x-2 ${color}">
+                    <i class="${iconClass}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+
+            document.body.appendChild(alertBox);
+
+            // 触发滑入动画
+            setTimeout(() => {
+                alertBox.classList.remove('translate-x-full');
+                alertBox.classList.add('translate-x-0');
+            }, 10); // 小延迟确保动画触发
+
+            // 触发滑出动画并移除
+            setTimeout(() => {
+                alertBox.classList.remove('translate-x-0');
+                alertBox.classList.add('translate-x-full');
+                // 动画结束后移除元素
+                setTimeout(() => alertBox.remove(), 300);
+            }, 4000); // 增加显示时间到 4 秒
+        };
+        
+        /**
+         * 计算购物车总金额
+         */
+        function calculateTotal() {
+            const cart = getCart(); 
+            let total = 0;
+
+            if (cart.length > 0) {
+                total = cart.reduce((sum, item) => {
+                    const itemPrice = parseFloat(item.price) || 0; 
+                    const itemQuantity = parseInt(item.quantity) || 1; 
+                    return sum + (itemPrice * itemQuantity);
+                }, 0);
+                
+                // 确保浮点数精度
+                total = parseFloat(total.toFixed(2));
+            }
+            return total;
+        }
+
+        /**
+         * 更新支付按钮总金额并处理空购物车状态
+         */
+        function updatePaymentButtonTotal() {
+            const button = document.getElementById('place-order-button');
+            const total = calculateTotal();
+            const formattedTotal = total.toFixed(2);
+            
+            // 更新按钮文本
+            button.textContent = `Place Order (Total: $${formattedTotal})`;
+
+            // 如果购物车为空，禁用按钮并提示
+            if (total === 0) {
+                button.classList.add('opacity-50', 'cursor-not-allowed');
+                button.setAttribute('href', '#'); // 阻止导航
+            } else {
+                button.classList.remove('opacity-50', 'cursor-not-allowed');
+                // 确保按钮链接到 confirmation 页面，但我们将通过 JS 阻止默认行为
+                button.setAttribute('href', 'order_confirmation.html'); 
+            }
+        }
+        
+        /**
+         * 支付按钮点击处理程序
+         */
+        const setupPaymentHandler = () => {
+            const paymentForm = document.getElementById('payment-form');
+            const placeOrderButton = document.getElementById('place-order-button');
+
+            if (!paymentForm || !placeOrderButton) return;
+
+            placeOrderButton.addEventListener('click', async (event) => {
+                // 阻止默认的链接导航
+                event.preventDefault(); 
+
+                const total = calculateTotal();
+                if (total === 0) {
+                    alertMessage("Your cart is empty. Please add items before placing an order.", 'warning');
+                    return;
+                }
+
+                // 检查表单字段的有效性
+                if (!paymentForm.checkValidity()) {
+                    // 触发浏览器原生的错误提示
+                    paymentForm.reportValidity();
+                    alertMessage("Please correct the form errors before placing the order.", 'error');
+                    return;
+                }
+
+                // --- 模拟支付流程 ---
+                
+                // 禁用按钮并显示加载状态
+                const originalText = placeOrderButton.textContent;
+                placeOrderButton.innerHTML = `<i class="fas fa-circle-notch fa-spin mr-2"></i> Processing Payment...`;
+                // 禁用 link 样式，使其看起来像被禁用
+                placeOrderButton.classList.add('bg-teal-700', 'cursor-wait');
+                placeOrderButton.classList.remove('hover:bg-teal-700');
+
+
+                // 模拟 API 调用/支付处理延迟 (3 秒)
+                await new Promise(resolve => setTimeout(resolve, 3000));
+                
+                // --- 支付成功模拟 ---
+                
+                // 1. 清空购物车
+                clearCart();
+
+                // 2. 显示成功消息
+                alertMessage("Payment Successful! Your order has been placed.", 'success');
+
+                // 3. 存储订单总金额，供确认页面使用
+                localStorage.setItem('tyrionStoreLastOrderTotal', total.toFixed(2));
+
+                // 4. 导航到确认页面
+                setTimeout(() => {
+                    window.location.href = 'order_confirmation.html';
+                }, 500); // 成功提示后的小延迟
+
+                // 恢复按钮状态 (仅作为安全措施)
+                placeOrderButton.textContent = originalText;
+                placeOrderButton.classList.remove('bg-teal-700', 'cursor-wait');
+                placeOrderButton.classList.add('hover:bg-teal-700');
+            });
+        };
+
+
+        // --- 4. 初始化和事件监听 ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 更新导航栏购物车数量
+            updateCartCount();
+
+            // 2. 更新支付按钮总金额
+            updatePaymentButtonTotal();
+            
+            // 3. 移动端菜单切换逻辑
+            document.getElementById('mobile-menu-button').addEventListener('click', function() {
+                var menu = document.getElementById('mobile-menu');
+                menu.classList.toggle('hidden');
+            });
+
+            // 4. 设置支付处理逻辑
+            setupPaymentHandler();
+        });
+
+        // 导出必需的函数（虽然在单文件中不是严格必需，但保持良好实践）
+        window.getCart = getCart;
+        window.updateCartCount = updateCartCount;
+        window.alertMessage = alertMessage;
+    </script>
+</body>
+</html>

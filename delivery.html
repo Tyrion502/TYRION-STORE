@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TYRION STORE - Delivery Details</title>
+    <!-- 引入 Tailwind CSS 和 Inter 字体 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* 确保所有元素使用 Inter 字体 */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            color: #1e293b; /* slate-800 */
+        }
+    </style>
+</head>
+<!-- 使用与主页一致的背景颜色 -->
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- 导航栏 (Header) - Teal 主题 -->
+    <header class="bg-white shadow-lg sticky top-0 z-10">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- 品牌名称使用 Teal 色 -->
+            <a href="index.html" class="text-2xl font-extrabold text-teal-600 tracking-wider">TYRION STORE</a>
+            
+            <div class="hidden md:flex space-x-6">
+                <!-- 导航链接 -->
+                <a href="index.html" class="text-slate-700 hover:text-teal-600 font-medium transition duration-200">Home</a> 
+                <a href="about.html" class="text-slate-700 hover:text-teal-600 font-medium transition duration-200">About</a>
+                <a href="contact.html" class="text-slate-700 hover:text-teal-600 font-medium transition duration-200">Contact</a>
+                <!-- 结账链接，但突出显示当前流程阶段 -->
+                <a href="checkout.html" class="text-slate-700 hover:text-teal-600 font-medium transition duration-200">Checkout</a>
+            </div>
+            
+            <a href="checkout.html" class="flex items-center space-x-2 text-slate-700 hover:text-teal-600">
+                <i class="fas fa-shopping-cart text-xl"></i>
+                <!-- 购物车徽章使用 Teal 色 -->
+                <span id="cart-count" class="bg-teal-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+            </a>
+
+            <button id="mobile-menu-button" class="md:hidden text-slate-700 hover:text-teal-600 focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-inner border-t border-slate-100">
+            <a href="index.html" class="block px-4 py-3 text-slate-700 hover:bg-teal-50 hover:text-teal-600">Home</a>
+            <a href="about.html" class="block px-4 py-3 text-slate-700 hover:bg-teal-50 hover:text-teal-600">About</a>
+            <a href="contact.html" class="block px-4 py-3 text-slate-700 hover:bg-teal-50 hover:text-teal-600">Contact</a>
+            <a href="checkout.html" class="block px-4 py-3 text-teal-600 font-bold bg-teal-50">Checkout</a>
+        </div>
+    </header>
+
+    <!-- 主体内容：地址填写区 -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-800 text-center mb-10 tracking-tight">
+            Shipping & Delivery Details
+        </h1>
+        
+        <div class="max-w-3xl mx-auto space-y-8">
+            <!-- 结账进度条 (Checkout Progress Bar) -->
+            <div class="flex justify-between items-center text-center text-sm sm:text-base">
+                <div class="flex flex-col items-center">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <span class="mt-2 text-slate-700">Cart</span>
+                </div>
+                <div class="flex-1 h-0.5 bg-teal-600 mx-1 sm:mx-3"></div>
+                <div class="flex flex-col items-center">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold shadow-lg">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <span class="mt-2 font-semibold text-teal-600">Delivery</span>
+                </div>
+                <div class="flex-1 h-0.5 bg-slate-300 mx-1 sm:mx-3"></div>
+                <div class="flex flex-col items-center opacity-60">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-400 text-white flex items-center justify-center font-bold">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <span class="mt-2 text-slate-500">Payment</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow-xl border border-slate-200">
+                <h2 class="text-2xl font-bold text-slate-800 mb-6 border-b pb-3">1. Shipping Information</h2>
+                
+                <form id="delivery-form" class="space-y-6">
+                    <!-- 姓名和邮箱 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="full_name" class="block text-sm font-medium text-slate-700">Full Name</label>
+                            <input type="text" id="full_name" required 
+                                class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" 
+                                placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-700">Email Address</label>
+                            <input type="email" id="email" required 
+                                class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" 
+                                placeholder="john.doe@example.com">
+                        </div>
+                    </div>
+                    
+                    <!-- 地址行 1 -->
+                    <div>
+                        <label for="address_line1" class="block text-sm font-medium text-slate-700">Address Line 1</label>
+                        <input type="text" id="address_line1" required 
+                            class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" 
+                            placeholder="Street number and name">
+                    </div>
+                    
+                    <!-- 地址行 2 (Optional) -->
+                    <div>
+                        <label for="address_line2" class="block text-sm font-medium text-slate-700">Address Line 2 (Apartment, Suite, etc.)</label>
+                        <input type="text" id="address_line2" 
+                            class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" 
+                            placeholder="Optional">
+                    </div>
+                    
+                    <!-- 城市、省份和邮编 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="city" class="block text-sm font-medium text-slate-700">City</label>
+                            <input type="text" id="city" required 
+                                class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150">
+                        </div>
+                        <div>
+                            <label for="state" class="block text-sm font-medium text-slate-700">State / Province</label>
+                            <input type="text" id="state" required 
+                                class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150">
+                        </div>
+                        <div>
+                            <label for="zip" class="block text-sm font-medium text-slate-700">Postal Code</label>
+                            <input type="text" id="zip" required 
+                                class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150">
+                        </div>
+                    </div>
+
+                    <!-- 联系电话 -->
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-slate-700">Phone Number</label>
+                        <input type="tel" id="phone" required 
+                            class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150"
+                            placeholder="+1 (555) 123-4567">
+                    </div>
+                    
+                    <!-- 动作按钮 -->
+                    <div class="flex justify-between flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 pt-4">
+                        <a href="checkout.html" 
+                           class="w-full sm:w-1/2 block text-center py-3 px-4 border border-teal-600 rounded-lg 
+                                  shadow-md text-lg font-medium text-teal-600 bg-white hover:bg-teal-50 transition duration-200">
+                            &larr; Return to Cart
+                        </a>
+                        <!-- 这里的按钮现在链接到下一个假想的 payment.html 页面 -->
+                        <a href="payment.html" 
+                           class="w-full sm:w-1/2 block text-center py-3 px-4 border border-transparent rounded-lg 
+                                  shadow-lg text-lg font-medium text-white bg-teal-600 hover:bg-teal-700 
+                                  focus:outline-none focus:ring-4 focus:ring-teal-500 focus:ring-opacity-50 transition duration-200">
+                            Continue to Payment
+                        </a>
+                    </div>
+                </form>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- 页脚 (Footer) - 保持一致 -->
+    <footer class="bg-slate-800 text-slate-300 mt-12 py-8 shadow-inner">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- 页脚文本翻译成英文 -->
+            <p>&copy; 2025 TYRION STORE. Passionate about Badminton.</p>
+            <p class="text-xs mt-1">Designed with Teal and Slate color scheme.</p>
+        </div>
+    </footer>
+    
+    <!-- 链接到购物车逻辑文件 (必须引入) -->
+    <script src="script.js"></script>
+    <script>
+        // 移动端菜单切换逻辑
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // 确保购物车计数和渲染在页面加载后执行
+        document.addEventListener('DOMContentLoaded', () => {
+            // 假设 updateCartCount() 由 script.js 导出到 window 对象
+            if (typeof updateCartCount === 'function') {
+                updateCartCount();
+            }
+        });
+    </script>
+</body>
+</html>
